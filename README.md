@@ -11,6 +11,7 @@ Skyline Launcher 是一个面向 Android 设备的 [Minecraft: Java Edition](htt
 本仓库（修改版）的改动：
 - 插件检测不再要求应用有主界面入口，因此安装在 Samsung 安全文件夹 / 第二资料空间中的渲染器插件（如 MobileGlues、LTW）也能被识别（思路参考 [Zack694](https://github.com/Zack694/ZalithLauncher-Reborn) 的 ZalithLauncher-Reborn，特此致谢）
 - 微软登录使用 [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher) 公开的客户端 ID（见 `ZalithLauncher/gradle.properties` 中的 `oauth_client_id`，特此致谢 Prism Launcher 项目）
+- CurseForge 下载：APK 不内置任何 API Key；首次使用 CurseForge 时会弹窗请用户填写自己的免费 Key（也可跳过，之后可在设置中填写），Key 仅保存在本机
 - 使用本仓库自己的发布签名密钥构建 Release 版
 - 应用更名为 Skyline，并更换图标；欢迎界面标注为非官方修改版
 

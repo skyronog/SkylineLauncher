@@ -18,18 +18,32 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.search
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -284,6 +298,18 @@ fun SearchAddonScreen(
         platformClasses = platformClasses
     )
 
+    //首次使用 CurseForge 且未填写 API Key 时弹窗询问（跳过后本次不再打扰）
+    var showCfKeyDialog by remember { mutableStateOf(false) }
+    var cfKeyDialogDismissed by remember { mutableStateOf(false) }
+    LaunchedEffect(viewModel.searchPlatform) {
+        if (viewModel.searchPlatform == Platform.CURSEFORGE &&
+            LauncherSettings.curseForgeApiKey.getValue().isBlank() &&
+            !cfKeyDialogDismissed
+        ) {
+            showCfKeyDialog = true
+        }
+    }
+
     //跟随平台自动变更的内容
     val categories = remember(viewModel.searchPlatform) {
         getCategories(viewModel.searchPlatform)
@@ -417,4 +443,59 @@ fun SearchAddonScreen(
             )
         }
     }
+
+    if (showCfKeyDialog) {
+        CurseForgeApiKeyDialog(
+            onSkip = {
+                showCfKeyDialog = false
+                cfKeyDialogDismissed = true
+            },
+            onConfirm = { apiKey ->
+                LauncherSettings.curseForgeApiKey.save(apiKey)
+                showCfKeyDialog = false
+                viewModel.resetSearch()
+            }
+        )
+    }
+}
+
+@Composable
+private fun CurseForgeApiKeyDialog(
+    onSkip: () -> Unit,
+    onConfirm: (String) -> Unit
+) {
+    var key by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onSkip,
+        title = { Text(text = stringResource(R.string.curseforge_api_key_dialog_title)) },
+        text = {
+            Column {
+                Text(text = stringResource(R.string.curseforge_api_key_dialog_message))
+                OutlinedTextField(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 12.dp),
+                    value = key,
+                    onValueChange = { key = it },
+                    label = { Text(text = stringResource(R.string.curseforge_api_key_label)) },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onConfirm(key.trim()) },
+                enabled = key.isNotBlank()
+            ) {
+                Text(text = stringResource(R.string.generic_confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onSkip) {
+                Text(text = stringResource(R.string.settings_gamepad_remapping_skip))
+            }
+        }
+    )
 }

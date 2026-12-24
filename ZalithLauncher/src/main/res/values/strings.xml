@@ -231,6 +231,13 @@
     <string name="welcome_screen_subtitle">Come and experience something new.</string>
     <!-- Unofficial-mod notice shown on the welcome screen (required for modified builds) -->
     <string name="unofficial_mod_notice">Unofficial mod by Skyron, based on Zalith Launcher 2</string>
+    <!-- CurseForge API key dialog, shown on first CurseForge use when no key is saved -->
+    <string name="curseforge_api_key_dialog_title">CurseForge API key needed</string>
+    <string name="curseforge_api_key_dialog_message">Skyline Launcher does not include a CurseForge API key. Paste your own free key to use CurseForge downloads, or skip for now.\nGet a key at: curseforge.com/account/api-tokens</string>
+    <string name="curseforge_api_key_label">CurseForge API key</string>
+    <!-- Settings field for the user's own CurseForge API key -->
+    <string name="settings_curseforge_api_key_title">CurseForge API key</string>
+    <string name="settings_curseforge_api_key_summary">Your own key, saved only on this device. Skyline ships without a key.</string>
     <!-- First welcome introduction paragraph; %1$s is the launcher name -->
     <string name="welcome_screen_intro_primary">Welcome to %1$s, a third-party Minecraft: Java Edition launcher designed for Android devices.</string>
     <!-- Second introduction paragraph describing the PojavLauncher core -->
