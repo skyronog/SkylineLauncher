@@ -1,0 +1,11 @@
+name: Release APK (manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  Build:
+    uses: ./.github/workflows/build.yml
+    with:
+      variant: Release
+    secrets: inherit
