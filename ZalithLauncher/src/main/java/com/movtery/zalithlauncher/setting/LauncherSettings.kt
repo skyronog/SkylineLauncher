@@ -133,9 +133,4 @@ object LauncherSettings : SettingsRegistry() {
         MirrorSourceType.AUTO,
         MirrorSourceType.LEGACY_NAMES
     )
-
-    /**
-     * 用户自己的 CurseForge API Key，仅保存在本机，不随 APK 分发
-     */
-    val curseForgeApiKey = stringSetting("curseForgeApiKey", "")
 }

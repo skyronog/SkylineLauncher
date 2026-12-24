@@ -20,7 +20,6 @@ package com.movtery.zalithlauncher.path
 
 import com.movtery.zalithlauncher.BuildConfig
 import com.movtery.zalithlauncher.BuildKeys
-import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.utils.network.ResilientDns
 import com.movtery.zalithlauncher.utils.network.TLSSecurity
 import io.ktor.client.HttpClient
@@ -68,13 +67,6 @@ const val URL_CLOUD_RENDERER_PLUGINS = "https://www.123865.com/s/YLIUVv-hae0v"
 const val URL_CLOUD_DRIVE_DRIVER_PLUGINS = "https://www.123865.com/s/YLIUVv-3ae0v"
 const val URL_CLOUD_NATIVE_LIB_PLUGINS = "https://www.123865.com/s/YLIUVv-Hae0v"
 
-/**
- * 当前有效的 CurseForge API Key：仅取用户在本机设置中填写的 key。
- * APK 不内置任何 key；用户未填写时返回空字符串（不发送请求头）。
- */
-fun currentCurseForgeApiKey(): String =
-    runCatching { LauncherSettings.curseForgeApiKey.getValue().trim() }.getOrDefault("")
-
 private fun isCurseForgeHost(host: String): Boolean =
     host == HOST_CURSEFORGE_API ||
             host == CURSEFORGE_CDN_SUFFIX ||
@@ -89,7 +81,7 @@ private fun isCurseForgeHost(host: String): Boolean =
 private val CURSEFORGE_INTERCEPTOR = Interceptor { chain ->
     val request = chain.request()
     if (isCurseForgeHost(request.url.host)) {
-        val apiKey = currentCurseForgeApiKey()
+        val apiKey = BuildKeys.CURSEFORGE_API
         if (apiKey.isNotBlank()) {
             val newRequest = request.newBuilder()
                 .header("x-api-key", apiKey)
@@ -154,7 +146,7 @@ val GLOBAL_CLIENT = HttpClient(OkHttp) {
 }.apply {
     requestPipeline.intercept(HttpRequestPipeline.State) {
         if (isCurseForgeHost(context.url.host)) {
-            val apiKey = currentCurseForgeApiKey()
+            val apiKey = BuildKeys.CURSEFORGE_API
             if (apiKey.isNotBlank()) {
                 context.header("x-api-key", apiKey)
             }

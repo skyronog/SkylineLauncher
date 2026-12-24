@@ -10,7 +10,6 @@ Skyline Launcher is a launcher for **Android devices** for [Minecraft: Java Edit
 Changes in this fork:
 - Plugin detection no longer requires a launcher entry point, so renderer plugins (e.g. MobileGlues, LTW) installed inside Samsung Secure Folder / a secondary profile are also detected (approach credited to Zack694's [ZalithLauncher-Reborn](https://github.com/Zack694/ZalithLauncher-Reborn))
 - Microsoft sign-in uses [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher)'s public client ID (see `oauth_client_id` in `ZalithLauncher/gradle.properties`; credit to the Prism Launcher project)
-- CurseForge downloads: the APK ships without any API key; first CurseForge use pops up a prompt to paste your own free key (skippable, can be set later in Settings). The key is stored only on your device.
 - Release builds are signed with this repository's own signing key
 - The app is renamed to Skyline with a new icon, and the welcome screen marks it as an unofficial mod
 
