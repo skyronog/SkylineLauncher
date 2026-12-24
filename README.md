@@ -1,23 +1,20 @@
-# Zalith Launcher 2
-![Downloads](https://img.shields.io/github/downloads/ZalithLauncher/ZalithLauncher2/total)
-[![Sponsor](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors)](https://afdian.com/a/MovTery)
+# Skyline
 
 [English](README_EN_US.md) | [繁體中文](README_ZH_TW.md)
 
-
 > [!IMPORTANT]
-> 该项目与 [ZalithLauncher](https://github.com/ZalithLauncher/ZalithLauncher) 属于两个完全不同的项目  
+> **Skyline 是 [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2) 的非官方修改版，由 Skyron 修改。与原项目无关，亦未获得原项目认可。**
+> **Skyline is an unofficial modified version of [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2), modified by Skyron. Not affiliated with or endorsed by the original project.**
 
-**Zalith Launcher 2** 是一个全新设计、面向 **Android 设备** 的 [Minecraft: Java Edition](https://www.minecraft.net/) 启动器。项目使用 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) 作为启动核心，采用 **Jetpack Compose** 与 **Material Design 3** 构建现代化 UI 体验。  
-我们目前正在搭建自己的官方网站 [zalithlauncher.cn](https://zalithlauncher.cn)  
-此外，我们已注意到有第三方使用“Zalith Launcher”名称搭建了一个看似官方的网站。请注意：**该网站并非我们创建**，其通过冒用名义并植入广告牟利。我们对此类行为**不参与、不认可、不信任**。  
-请务必提高警惕，**谨防个人隐私信息泄露**！
+Skyline 是一个面向 Android 设备的 [Minecraft: Java Edition](https://www.minecraft.net/) 启动器，基于原项目 [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2)（由 MovTery 及贡献者开发，使用 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) 作为启动核心）。原项目的代码、版权声明与许可证保持不变，详见下方许可证一节。
 
+本仓库（修改版）的改动：
+- 插件检测不再要求应用有主界面入口，因此安装在 Samsung 安全文件夹 / 第二资料空间中的渲染器插件（如 MobileGlues、LTW）也能被识别
+- 微软登录使用 Prism Launcher 公开的客户端 ID（见 `ZalithLauncher/gradle.properties` 中的 `oauth_client_id`）
+- 使用本仓库自己的发布签名密钥构建 Release 版
+- 应用更名为 Skyline，并更换图标；欢迎界面标注为非官方修改版
 
-## 🌐 语言与翻译支持
-
-我们正在使用 Weblate 平台翻译 Zalith Launcher 2，欢迎您前往我们的 [Weblate 项目](https://hosted.weblate.org/projects/zalithlauncher2) 参与翻译！  
-感谢每一位语言贡献者的支持，让 Zalith Launcher 2 更加多语、更加全球化！
+原项目主页：<https://github.com/ZalithLauncher/ZalithLauncher2>
 
 
 
@@ -37,7 +34,7 @@
 ### 构建步骤
 
 ```bash
-git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
+git clone git@github.com:skyronog/Skyline.git
 # 使用 Android Studio 打开项目并进行构建
 ```
 

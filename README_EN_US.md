@@ -1,22 +1,19 @@
-# Zalith Launcher 2
-![Downloads](https://img.shields.io/github/downloads/ZalithLauncher/ZalithLauncher2/total)
-[![Sponsor](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors)](https://afdian.com/a/MovTery)
+# Skyline
 
 [简体中文](README.md) | [繁體中文](README_ZH_TW.md)
 
-
 > [!IMPORTANT]
-> This project is **completely separate** from [ZalithLauncher](https://github.com/ZalithLauncher/ZalithLauncher).  
+> **Skyline is an unofficial modified version of [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2), modified by Skyron. Not affiliated with or endorsed by the original project.**
 
-**Zalith Launcher 2** is a newly designed launcher for **Android devices** tailored for [Minecraft: Java Edition](https://www.minecraft.net/). The project uses [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) as its core launching engine and features a modern UI built with **Jetpack Compose** and **Material Design 3**.  
-We are currently building our official website [zalithlauncher.cn](https://zalithlauncher.cn)  
-Additionally, we are aware that a third-party website has been set up using the name “Zalith Launcher”, appearing to be official. Please note: **this site was not created by us**. It exploits the name to display ads for profit. We **do not participate in, endorse, or trust** such content.  
-Please stay vigilant and **protect your personal privacy**!
+Skyline is a launcher for **Android devices** for [Minecraft: Java Edition](https://www.minecraft.net/), based on the original project [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2) by MovTery and contributors, which uses [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) as its core launching engine. The original code, copyright notices and license are unchanged — see the License section below.
 
-## 🌐 Language and Translation Support
+Changes in this fork:
+- Plugin detection no longer requires a launcher entry point, so renderer plugins (e.g. MobileGlues, LTW) installed inside Samsung Secure Folder / a secondary profile are also detected
+- Microsoft sign-in uses Prism Launcher's public client ID (see `oauth_client_id` in `ZalithLauncher/gradle.properties`)
+- Release builds are signed with this repository's own signing key
+- The app is renamed to Skyline with a new icon, and the welcome screen marks it as an unofficial mod
 
-We are using the Weblate platform to translate Zalith Launcher 2. You're welcome to join our [Weblate project](https://hosted.weblate.org/projects/zalithlauncher2) and contribute to the translations!  
-Thank you to every language contributor for helping make Zalith Launcher 2 more multilingual and global!
+Original project: <https://github.com/ZalithLauncher/ZalithLauncher2>
 
 ## 📦 Build Instructions (For Developers)
 
@@ -33,7 +30,7 @@ Thank you to every language contributor for helping make Zalith Launcher 2 more 
 ### Build Steps
 
 ```bash
-git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
+git clone git@github.com:skyronog/Skyline.git
 # Open the project in Android Studio and build
 ```
 
