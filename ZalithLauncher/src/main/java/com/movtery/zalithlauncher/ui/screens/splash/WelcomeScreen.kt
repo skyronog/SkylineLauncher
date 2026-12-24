@@ -603,28 +603,36 @@ private fun ProductBanner(
     modifier: Modifier = Modifier,
     compact: Boolean = false
 ) {
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(
-            space = if (compact) 10.dp else 16.dp,
-            alignment = if (compact) Alignment.CenterHorizontally else Alignment.Start
-        )
-    ) {
-        Image(
-            modifier = Modifier.size(if (compact) 36.dp else 52.dp),
-            painter = painterResource(R.drawable.img_launcher),
-            contentDescription = null
-        )
+    Column(modifier = modifier) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(
+                space = if (compact) 10.dp else 16.dp,
+                alignment = if (compact) Alignment.CenterHorizontally else Alignment.Start
+            )
+        ) {
+            Image(
+                modifier = Modifier.size(if (compact) 36.dp else 52.dp),
+                painter = painterResource(R.drawable.img_launcher),
+                contentDescription = null
+            )
+
+            Text(
+                text = BuildKeys.LAUNCHER_NAME,
+                style = if (compact) {
+                    MaterialTheme.typography.titleSmall
+                } else {
+                    MaterialTheme.typography.headlineSmall
+                },
+                fontWeight = FontWeight.Bold
+            )
+        }
 
         Text(
-            text = BuildKeys.LAUNCHER_NAME,
-            style = if (compact) {
-                MaterialTheme.typography.titleSmall
-            } else {
-                MaterialTheme.typography.headlineSmall
-            },
-            fontWeight = FontWeight.Bold
+            text = stringResource(R.string.unofficial_mod_notice),
+            modifier = Modifier.padding(top = if (compact) 4.dp else 6.dp),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
