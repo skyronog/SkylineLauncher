@@ -1,4 +1,4 @@
-# Skyline
+# Skyline Launcher
 
 [English](README_EN_US.md) | [繁體中文](README_ZH_TW.md)
 
@@ -6,7 +6,7 @@
 > **Skyline 是 [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2) 的非官方修改版，由 Skyron 修改。与原项目无关，亦未获得原项目认可。**
 > **Skyline is an unofficial modified version of [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2), modified by Skyron. Not affiliated with or endorsed by the original project.**
 
-Skyline 是一个面向 Android 设备的 [Minecraft: Java Edition](https://www.minecraft.net/) 启动器，基于原项目 [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2)（由 MovTery 及贡献者开发，使用 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) 作为启动核心）。原项目的代码、版权声明与许可证保持不变，详见下方许可证一节。
+Skyline Launcher 是一个面向 Android 设备的 [Minecraft: Java Edition](https://www.minecraft.net/) 启动器，基于原项目 [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2)（由 MovTery 及贡献者开发，使用 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) 作为启动核心）。原项目的代码、版权声明与许可证保持不变，详见下方许可证一节。
 
 本仓库（修改版）的改动：
 - 插件检测不再要求应用有主界面入口，因此安装在 Samsung 安全文件夹 / 第二资料空间中的渲染器插件（如 MobileGlues、LTW）也能被识别
@@ -34,7 +34,7 @@ Skyline 是一个面向 Android 设备的 [Minecraft: Java Edition](https://www.
 ### 构建步骤
 
 ```bash
-git clone git@github.com:skyronog/Skyline.git
+git clone git@github.com:skyronog/SkylineLauncher.git
 # 使用 Android Studio 打开项目并进行构建
 ```
 

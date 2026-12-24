@@ -19,6 +19,9 @@ plugins {
 }
 
 val zalithPackageName = "com.movtery.zalithlauncher"
+// This fork's own app ID (identity shown to Android/users). The code namespace
+// above stays unchanged so existing class/R/BuildConfig packages keep working.
+val skylinePackageName = "com.skyronog.skyline"
 val launcherAPPName = project.findProperty("launcher_app_name") as? String ?: error("The \"launcher_app_name\" property is not set in gradle.properties.")
 val launcherName = project.findProperty("launcher_name") as? String ?: error("The \"launcher_name\" property is not set in gradle.properties.")
 val launcherShortName = project.findProperty("launcher_short_name") as? String ?: error("The \"launcher_short_name\" property is not set in gradle.properties.")
@@ -233,8 +236,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = zalithPackageName
-        applicationIdSuffix = ".v2"
+        applicationId = skylinePackageName
         minSdk = 26
         targetSdk = 34
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

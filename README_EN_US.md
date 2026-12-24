@@ -1,11 +1,11 @@
-# Skyline
+# Skyline Launcher
 
 [简体中文](README.md) | [繁體中文](README_ZH_TW.md)
 
 > [!IMPORTANT]
 > **Skyline is an unofficial modified version of [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2), modified by Skyron. Not affiliated with or endorsed by the original project.**
 
-Skyline is a launcher for **Android devices** for [Minecraft: Java Edition](https://www.minecraft.net/), based on the original project [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2) by MovTery and contributors, which uses [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) as its core launching engine. The original code, copyright notices and license are unchanged — see the License section below.
+Skyline Launcher is a launcher for **Android devices** for [Minecraft: Java Edition](https://www.minecraft.net/), based on the original project [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2) by MovTery and contributors, which uses [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) as its core launching engine. The original code, copyright notices and license are unchanged — see the License section below.
 
 Changes in this fork:
 - Plugin detection no longer requires a launcher entry point, so renderer plugins (e.g. MobileGlues, LTW) installed inside Samsung Secure Folder / a secondary profile are also detected
@@ -30,7 +30,7 @@ Original project: <https://github.com/ZalithLauncher/ZalithLauncher2>
 ### Build Steps
 
 ```bash
-git clone git@github.com:skyronog/Skyline.git
+git clone git@github.com:skyronog/SkylineLauncher.git
 # Open the project in Android Studio and build
 ```
 
