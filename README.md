@@ -9,8 +9,8 @@
 Skyline Launcher 是一个面向 Android 设备的 [Minecraft: Java Edition](https://www.minecraft.net/) 启动器，基于原项目 [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2)（由 MovTery 及贡献者开发，使用 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) 作为启动核心）。原项目的代码、版权声明与许可证保持不变，详见下方许可证一节。
 
 本仓库（修改版）的改动：
-- 插件检测不再要求应用有主界面入口，因此安装在 Samsung 安全文件夹 / 第二资料空间中的渲染器插件（如 MobileGlues、LTW）也能被识别
-- 微软登录使用 Prism Launcher 公开的客户端 ID（见 `ZalithLauncher/gradle.properties` 中的 `oauth_client_id`）
+- 插件检测不再要求应用有主界面入口，因此安装在 Samsung 安全文件夹 / 第二资料空间中的渲染器插件（如 MobileGlues、LTW）也能被识别（思路参考 [Zack694](https://github.com/Zack694/ZalithLauncher-Reborn) 的 ZalithLauncher-Reborn，特此致谢）
+- 微软登录使用 [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher) 公开的客户端 ID（见 `ZalithLauncher/gradle.properties` 中的 `oauth_client_id`，特此致谢 Prism Launcher 项目）
 - 使用本仓库自己的发布签名密钥构建 Release 版
 - 应用更名为 Skyline，并更换图标；欢迎界面标注为非官方修改版
 
